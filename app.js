@@ -57,7 +57,7 @@ function cmd(c, guid, valor) { if (ws.readyState === 1) ws.send(JSON.stringify({
 
 function desenhar(m) {
   if (!m.conectado) { $('#bkits').hidden = true; $('#bssd').hidden = true; $('#bsai').hidden = true; $('#bvel').hidden = true; $('#bpre').hidden = true; status.textContent = ({ mac_offline: 'Mac da bateria desconectado da internet', sem_internet: 'Sem conexão com a internet…', canal_recusado: 'Canal recusado pelo Supabase (SQL não executado?)', saiu: 'Você saiu. Entre de novo.' })[m.motivo] || ('REAPER/ajudante não encontrado (' + (m.motivo || '') + ')'); status.className = ''; mesa.innerHTML = ''; fx.clear(); ordemSig = ''; return; }
-  status.textContent = 'REAPER conectado — ' + (m.projeto || 'projeto sem nome'); status.className = 'ok';
+  status.textContent = 'REAPER conectado — ' + (m.projeto || 'projeto sem nome') + (m.versao ? ' · ajudante ' + m.versao : ''); status.className = 'ok';
   const vivos = new Set();
   for (const f of m.faixas) {
     vivos.add(f.guid);
@@ -76,7 +76,7 @@ function desenhar(m) {
         e.vol = yParaDb(y); pintaFader(e);
         if (Date.now() - ultimaEnv > 30) { ultimaEnv = Date.now(); cmd('setvol', f.guid, e.vol); }
       };
-      const solta = () => { if (arrastando === f.guid) { cmd('setvol', f.guid, e.vol); arrastando = null; e.g0 = null; e.fw.classList.remove('fino'); } };
+      const solta = () => { if (arrastando === f.guid) { e.seguraVol = Date.now() + 1500; cmd('setvol', f.guid, e.vol); arrastando = null; e.g0 = null; e.fw.classList.remove('fino'); } };
       e.fw.onpointerdown = (ev) => {
         arrastando = f.guid; try { e.fw.setPointerCapture(ev.pointerId); } catch {}
         const fino = !ev.target.closest('.kn');
@@ -90,13 +90,13 @@ function desenhar(m) {
       const movePan = (ev) => { e.pan = panDe(ev); pintaPan(e); if (Date.now() - ultimaEnv > 30) { ultimaEnv = Date.now(); cmd('pan', f.guid, e.pan); } };
       e.pw.onpointerdown = (ev) => { arrastando = f.guid + 'p'; e.pw.setPointerCapture(ev.pointerId); movePan(ev); };
       e.pw.onpointermove = (ev) => { if (arrastando === f.guid + 'p') movePan(ev); };
-      e.pw.onpointerup = () => { if (arrastando === f.guid + 'p') { cmd('pan', f.guid, e.pan); arrastando = null; } };
+      e.pw.onpointerup = () => { if (arrastando === f.guid + 'p') { e.seguraPan = Date.now() + 1500; cmd('pan', f.guid, e.pan); arrastando = null; } };
       e.pw.ondblclick = () => { e.pan = 0; pintaPan(e); cmd('pan', f.guid, 0); };
       fx.set(f.guid, e);
     }
     e.n.textContent = f.name || ('Faixa ' + f.num);
-    if (arrastando !== f.guid) { e.vol = f.vol; pintaFader(e); }
-    if (arrastando !== f.guid + 'p') { e.pan = f.pan || 0; pintaPan(e); }
+    if (arrastando !== f.guid && !(e.seguraVol > Date.now())) { e.vol = f.vol; pintaFader(e); }
+    if (arrastando !== f.guid + 'p' && !(e.seguraPan > Date.now())) { e.pan = f.pan || 0; pintaPan(e); }
     e.bfx.classList.toggle('tem', f.nfx > 0); e.nome = f.name || ('Faixa ' + f.num);
     e.num = f.num; e.chave = f.pai ? 'p:' + f.pai : (f.folder ? 'p:' + f.guid : 'r:' + grupoDe(f.name)); e.pasta = !!f.folder;
     
