@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Drum Control"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><link rel="icon" href="icones/icone-192.png">
 <title>Drum Control</title><link rel="stylesheet" href="fx-telas.css"><link rel="stylesheet" href="app.css"></head>
 <body>
+<div id="girar"><div>↻<br>Gire o celular para a horizontal</div></div>
 <header><b>Drum Control</b><span id="status">conectando…</span><button id="bssd" hidden>Abrir SSD5</button><button id="bsai" hidden>Criar saídas</button><button id="bvel" hidden>Velocity</button><button id="bpre" hidden>Adicionar preset</button><button id="bkits" hidden>Kits</button><button id="bnet" hidden>Internet</button><button id="bsair" hidden>Sair</button><span id="toast" hidden></span><span id="info"></span></header>
 <div id="pareio" hidden><p>Digite o código de 6 dígitos mostrado no Drum Control do Mac:</p>
 <input id="cod" inputmode="numeric" maxlength="6"><button id="parear">Parear</button><p id="msg"></p></div>

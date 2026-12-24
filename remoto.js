@@ -5,6 +5,7 @@
   const remoto = location.protocol === 'https:' || /[?&]remoto\b/.test(location.search);
   window.DC_REMOTO = remoto;
   if (!remoto) return;
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   const $ = (s) => document.querySelector(s);
   let sb = null, canal = null, aoMsg = null, hostOn = false, ultimoEnvio = new Map();
 
