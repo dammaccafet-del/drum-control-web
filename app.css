@@ -94,3 +94,6 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
   .sl{margin:2px 0;grid-template-columns:110px 1fr 74px}.sec{margin:8px 0 2px}.ph{margin-bottom:6px}.dica{margin:0 0 6px}
   .ph button{padding:10px 14px}
 }
+
+.z0{position:absolute;top:33.333%;left:calc(50% - 18px);width:36px;height:2px;background:#8a8a8a;pointer-events:none;opacity:.8}
+.fw.fino .tr{background:#2a4a6a}

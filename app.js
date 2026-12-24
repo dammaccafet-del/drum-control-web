@@ -9,10 +9,12 @@ const grupoDe = (nome) => GRUPOS.findIndex(([, re]) => re.test(nome || ''));
 let ordemSig = '';
 let autorizado = false, ws, tokenKey = 'dc_token', fx = new Map(), arrastando = null, ultimaEnv = 0;
 
-const dbParaY = (db) => 1 - (Math.max(MIN, Math.min(MAX, db)) - MIN) / (MAX - MIN);
-const yParaDb = (y) => { const db = MIN + (1 - y) * (MAX - MIN); return db < MIN + 0.8 ? -150 : Math.round(db * 10) / 10; };
+// 0 dB fica a 2/3 do caminho (de baixo para cima): -60..0 dB ocupa os 2/3 de baixo e 0..+6 dB o terço de cima
+const ZERO = 2 / 3;
+const dbParaY = (db) => { const d = Math.max(MIN, Math.min(MAX, db)); const pos = d <= 0 ? (d - MIN) / (0 - MIN) * ZERO : ZERO + d / MAX * (1 - ZERO); return 1 - pos; };
+const yParaDb = (y) => { const pos = 1 - y; const db = pos <= ZERO ? MIN + pos / ZERO * (0 - MIN) : (pos - ZERO) / (1 - ZERO) * MAX; return db < MIN + 0.8 ? -150 : Math.round(db * 10) / 10; };
 const txtDb = (db) => (db <= MIN ? '-∞' : db.toFixed(1)) + ' dB';
-const nivel = (pk) => Math.max(0, Math.min(1, (pk + 60) / 66));
+const nivel = (pk) => 1 - dbParaY(pk);   // o medidor usa a mesma escala do fader (0 dB a 2/3)
 
 function aoMsg(m) {
     if (m.t === 'hello') {
@@ -62,18 +64,27 @@ function desenhar(m) {
     let e = fx.get(f.guid);
     if (!e) {
       const d = document.createElement('div'); d.className = 'f';
-      d.innerHTML = '<div class="n"></div><div class="fw"><div class="tr"></div><div class="me"><i></i></div><div class="kn"></div></div><div class="db"></div><div class="fb"><button class="bfx">FX</button></div><div class="pw"><div class="pc"></div><div class="pk"></div></div><div class="pt"></div><div class="b"><button class="m">M</button><button class="s">S</button></div>';
+      d.innerHTML = '<div class="n"></div><div class="fw"><div class="tr"></div><div class="z0"></div><div class="me"><i></i></div><div class="kn"></div></div><div class="db"></div><div class="fb"><button class="bfx">FX</button></div><div class="pw"><div class="pc"></div><div class="pk"></div></div><div class="pt"></div><div class="b"><button class="m">M</button><button class="s">S</button></div>';
       e = { d, n: d.querySelector('.n'), kn: d.querySelector('.kn'), fw: d.querySelector('.fw'), db: d.querySelector('.db'), me: d.querySelector('.me i'), bfx: d.querySelector('.bfx'), pw: d.querySelector('.pw'), pk: d.querySelector('.pk'), pt: d.querySelector('.pt'), pan: f.pan || 0, m: d.querySelector('.m'), s: d.querySelector('.s'), vol: f.vol };
       e.m.onclick = () => cmd('mute', f.guid, e.m.classList.contains('on') ? 0 : 1);
       e.s.onclick = () => cmd('solo', f.guid, e.s.classList.contains('on') ? 0 : 1);
+      // Tocar no fader (a "bolinha"): ele acompanha o dedo normalmente.
+      // Tocar no caminho do volume: ajuste FINO — o fader anda só metade do que o dedo andar.
       const mover = (ev) => {
-        const r = e.fw.getBoundingClientRect(); const y = Math.max(0, Math.min(1, (ev.clientY - r.top) / r.height));
+        const g = e.g0; if (!g) return;
+        const y = Math.max(0, Math.min(1, g.p + (ev.clientY - g.y) / g.h * g.razao));
         e.vol = yParaDb(y); pintaFader(e);
         if (Date.now() - ultimaEnv > 30) { ultimaEnv = Date.now(); cmd('setvol', f.guid, e.vol); }
       };
-      e.fw.onpointerdown = (ev) => { arrastando = f.guid; e.fw.setPointerCapture(ev.pointerId); mover(ev); };
+      const solta = () => { if (arrastando === f.guid) { cmd('setvol', f.guid, e.vol); arrastando = null; e.g0 = null; e.fw.classList.remove('fino'); } };
+      e.fw.onpointerdown = (ev) => {
+        arrastando = f.guid; try { e.fw.setPointerCapture(ev.pointerId); } catch {}
+        const fino = !ev.target.closest('.kn');
+        e.g0 = { y: ev.clientY, p: dbParaY(e.vol), h: e.fw.getBoundingClientRect().height || 1, razao: fino ? 0.5 : 1 };
+        e.fw.classList.toggle('fino', fino);
+      };
       e.fw.onpointermove = (ev) => { if (arrastando === f.guid) mover(ev); };
-      e.fw.onpointerup = () => { if (arrastando === f.guid) { cmd('setvol', f.guid, e.vol); arrastando = null; } };
+      e.fw.onpointerup = solta; e.fw.onpointercancel = solta;
       e.bfx.onclick = () => abrirFx(f.guid, f.name);
       const panDe = (ev) => { const r = e.pw.getBoundingClientRect(); let p = ((ev.clientX - r.left) / r.width) * 2 - 1; p = Math.round(Math.max(-1, Math.min(1, p)) * 100) / 100; return Math.abs(p) < 0.04 ? 0 : p; };
       const movePan = (ev) => { e.pan = panDe(ev); pintaPan(e); if (Date.now() - ultimaEnv > 30) { ultimaEnv = Date.now(); cmd('pan', f.guid, e.pan); } };
