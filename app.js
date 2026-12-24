@@ -138,15 +138,34 @@ function organizar() {
   const sig = lista.map((g) => g.titulo + '[' + g.itens.map((e) => e.num + (e.pasta ? 'P' : '')).join(',') + ']').join('|') + '#' + [...fx.keys()].join(',');
   if (sig === ordemSig) return;
   ordemSig = sig;
-  mesa.innerHTML = '';
+  mesa.innerHTML = ''; subs.innerHTML = '';
   for (const g of lista) {
-    const sec = document.createElement('section'); sec.className = 'gr';
-    sec.innerHTML = '<h3></h3><div class="fs"></div>'; sec.querySelector('h3').textContent = g.titulo;
-    const caixa = sec.querySelector('.fs');
-    for (const e of g.itens) { e.d.classList.toggle('pasta', e.pasta); caixa.appendChild(e.d); }
-    mesa.appendChild(sec);
+    const pasta = g.itens.find((x) => x.pasta);
+    if (!pasta) {   // faixas soltas: aparecem direto na mesa
+      for (const e of g.itens) { e.d.classList.remove('pasta'); e.n.onclick = null; e.n.removeAttribute('data-n'); mesa.appendChild(e.d); }
+      continue;
+    }
+    // pasta do REAPER: só a faixa da pasta aparece na mesa; as filhas ficam recolhidas e abrem ao tocar no nome da pasta
+    const filhas = g.itens.filter((x) => x !== pasta);
+    const chave = pasta.chave;
+    pasta.d.classList.add('pasta'); mesa.appendChild(pasta.d);
+    if (filhas.length) {
+      pasta.n.dataset.n = filhas.length; pasta.n.onclick = () => abrirSub(chave);
+      const sp = document.createElement('div'); sp.className = 'subp'; sp.dataset.k = chave;
+      sp.innerHTML = '<div class="subh"><b></b><button type="button">Fechar ✕</button></div><div class="fs"></div>';
+      sp.querySelector('b').textContent = pasta.nome; sp.querySelector('button').onclick = fechaSub;
+      const caixa = sp.querySelector('.fs');
+      for (const e of filhas) { e.d.classList.remove('pasta'); e.n.onclick = null; e.n.removeAttribute('data-n'); caixa.appendChild(e.d); }
+      subs.appendChild(sp);
+    } else { pasta.n.onclick = null; pasta.n.removeAttribute('data-n'); }
   }
+  if (subAberto) { const sp = subs.querySelector('[data-k="' + subAberto + '"]'); if (sp) { sp.classList.add('aberto'); subs.classList.add('ativo'); } else fechaSub(); }
 }
+// ---------- subgrupos recolhidos (tocar no nome da pasta abre as faixas dela) ----------
+const subs = $('#subs'); let subAberto = null;
+function abrirSub(k) { subAberto = k; subs.classList.add('ativo'); subs.querySelectorAll('.subp').forEach((x) => x.classList.toggle('aberto', x.dataset.k === k)); }
+function fechaSub() { subAberto = null; subs.classList.remove('ativo'); subs.querySelectorAll('.subp').forEach((x) => x.classList.remove('aberto')); }
+subs.addEventListener('click', (ev) => { if (ev.target === subs) fechaSub(); });
 function pintaPan(e) {
   e.pk.style.left = ((e.pan + 1) / 2 * 100) + '%';
   e.pt.textContent = Math.abs(e.pan) < 0.01 ? 'C' : (e.pan < 0 ? 'E ' : 'D ') + Math.round(Math.abs(e.pan) * 100);
