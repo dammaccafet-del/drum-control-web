@@ -288,9 +288,9 @@ let presetSig = '';
 let ssdpSig = '';
 function atualizarSsdPresets(m) {
   const l = m.ssdpresets || [], pad = m.ssdpadrao || '';
-  const sig = JSON.stringify([l, pad, !!ssdGuid]); if (sig === ssdpSig) return; ssdpSig = sig;
+  const arq = m.ssdarq || []; const sig = JSON.stringify([l, pad, !!ssdGuid, arq]); if (sig === ssdpSig) return; ssdpSig = sig;
   const L = $('#slista'); L.innerHTML = '';
-  if (!l.length) L.innerHTML = '<p class="dica">Nenhum preset do SSD5 encontrado. Na janela do SSD5 no REAPER, use "Save preset" (botão de presets do plugin) e ele aparece aqui.</p>';
+  if (!l.length) { const p = document.createElement('p'); p.className = 'dica'; p.textContent = 'Nenhum preset do SSD5 encontrado. Na janela do SSD5 no REAPER, use "Save preset" (botão de presets do plugin) e ele aparece aqui. Arquivos de preset do SSD5 vistos na pasta presets do REAPER: ' + (arq.length ? arq.join(', ') : 'nenhum') + '.'; L.appendChild(p); }
   l.forEach((n, i) => {
     const d = document.createElement('div'); d.className = 'kl';
     d.innerHTML = '<button class="est" title="Preset padrão ao abrir o SSD5">☆</button><span></span><button class="c">Aplicar</button>';

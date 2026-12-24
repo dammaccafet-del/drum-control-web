@@ -1,6 +1,6 @@
 // Service worker do Drum Control: deixa o app instalável e abrir rápido.
 // Estratégia: sempre tenta a rede primeiro (para pegar a versão nova); se estiver sem internet, usa a cópia guardada.
-const V = 'dc-v6';
+const V = 'dc-v7';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== V) await caches.delete(k);
