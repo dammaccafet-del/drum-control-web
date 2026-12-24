@@ -91,5 +91,6 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
   .fb button{width:52px;height:26px}
   .b button{width:38px;height:32px}
   .pi{max-height:98dvh;width:98vw;padding:10px}
+  .sl{margin:2px 0;grid-template-columns:110px 1fr 74px}.sec{margin:8px 0 2px}.ph{margin-bottom:6px}.dica{margin:0 0 6px}
   .ph button{padding:10px 14px}
 }
