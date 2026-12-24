@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Drum Control</title><link rel="stylesheet" href="fx-telas.css"><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><b>Drum Control</b><span id="status">conectando…</span><button id="bssd" hidden>Abrir SSD5</button><button id="bsai" hidden>Criar saídas</button><button id="bvel" hidden>Velocity</button><button id="bpre" hidden>Adicionar preset</button><button id="bkits" hidden>Kits</button><button id="bnet" hidden>Internet</button><button id="bsair" hidden>Sair</button><span id="toast" hidden></span><span id="info"></span></header>
+<div id="pareio" hidden><p>Digite o código de 6 dígitos mostrado no Drum Control do Mac:</p>
+<input id="cod" inputmode="numeric" maxlength="6"><button id="parear">Parear</button><p id="msg"></p></div>
+<div id="login" hidden><form id="lform"><h2>Drum Control</h2><p>Entre com o seu e-mail e senha para controlar o Mac da bateria pela internet.</p>
+<input id="lmail" type="email" placeholder="e-mail" autocomplete="username" required><input id="lsenha" type="password" placeholder="senha" autocomplete="current-password" required><button type="submit">Entrar</button><p id="lmsg"></p></form></div>
+<div id="pnet" hidden><div class="pi"><div class="ph"><b>Controle pela internet</b><button id="nfecha">Fechar ✕</button></div>
+<p class="dica" id="nstatus"></p>
+<form id="nform"><input id="nmail" type="email" placeholder="e-mail da conta" autocomplete="username"><input id="nsenha" type="password" placeholder="senha" autocomplete="current-password"><button type="submit" id="nentrar">Entrar</button><button type="button" id="nsair" hidden>Sair da conta</button></form>
+<p class="dica">A senha é usada só para entrar e não fica guardada neste Mac. Depois de entrar, o Drum Control reconecta sozinho sempre que abrir.</p></div></div>
+<main id="mesa"></main>
+<div id="painel" hidden><div class="pi"><div class="ph"><b id="pnome"></b><button id="padd" hidden>Adicionar plugin de velocity</button><span class="abas"><button data-t="eq">EQ</button><button data-t="comp">Compressor</button></span><button id="pon">Ligado</button><button id="pfecha">Fechar ✕</button></div><div id="pmsg" class="dica"></div><div id="pcorpo"></div></div></div>
+<div id="pkits" hidden><div class="pi"><div class="ph"><b>Kits do SSD5</b><button id="kfecha">Fechar ✕</button></div><p class="dica">Guarda o estado atual do SSD5 (kit e mixer dele) com um nome e depois volta a ele com um toque. Carregar um kit pode levar alguns segundos e o som pode falhar nesse instante.</p><div class="sl2"><input id="knome" placeholder="nome do kit (ex.: rock_seco)" maxlength="30"><button id="ksalva">Guardar o kit atual</button></div><div id="klista"></div></div></div>
+<div id="ppre" hidden><div class="pi"><div class="ph"><b>Adicionar preset do REAPER</b><button id="pfech2">Fechar ✕</button></div><p class="dica">Presets (modelos de faixa) guardados no REAPER. Ao escolher um, ele é adicionado ao final do projeto que está aberto agora no REAPER.</p><div id="plista"></div></div></div>
+<div id="fxj" hidden><div class="pi grande"><div class="ph"><b id="fxjnome"></b><button id="fxjadd">Adicionar plugin</button><button id="fxjfecha">Fechar ✕</button></div><p id="fxjmsg" class="dica"></p><div id="fxjlista"></div></div></div>
+<div id="fxadd" hidden><div class="pi"><div class="ph"><b>Adicionar plugin</b><button id="fxaddfecha">Fechar ✕</button></div><input id="fxbusca" placeholder="buscar plugin (ex.: reaeq, compressor, slate)"><div id="fxaddlista"></div></div></div>
+<script src="vendor/supabase.js"></script><script src="remoto.js"></script><script src="plugin-icones.js"></script><script src="fx-telas.js"></script><script src="app.js"></script></body></html>
