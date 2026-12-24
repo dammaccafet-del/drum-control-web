@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Drum Control"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><link rel="icon" href="icones/icone-192.png">
-<title>Drum Control</title><link rel="stylesheet" href="fx-telas.css?v=6"><link rel="stylesheet" href="app.css?v=6"></head>
+<title>Drum Control</title><link rel="stylesheet" href="fx-telas.css?v=7"><link rel="stylesheet" href="app.css?v=7"></head>
 <body>
 <div id="girar"><div>↻<br>Gire o celular para a horizontal</div></div>
 <header><b>Drum Control</b><span id="status">conectando…</span><button id="bssd" hidden>Abrir SSD5</button><button id="bsai" hidden>Criar saídas</button><button id="bvel" hidden>Velocity</button><button id="bpre" hidden>Adicionar preset</button><button id="bkits" hidden>Kits</button><button id="bnet" hidden>Internet</button><button id="bsair" hidden>Sair</button><span id="toast" hidden></span><span id="info"></span></header>
@@ -20,7 +20,10 @@
 <div id="subs"></div>
 <div id="painel" hidden><div class="pi"><div class="ph"><b id="pnome"></b><button id="padd" hidden>Adicionar plugin de velocity</button><span class="abas"><button data-t="eq">EQ</button><button data-t="comp">Compressor</button></span><button id="pon">Ligado</button><button id="pfecha">Fechar ✕</button></div><div id="pmsg" class="dica"></div><div id="pcorpo"></div></div></div>
 <div id="pkits" hidden><div class="pi"><div class="ph"><b>Kits do SSD5</b><button id="kfecha">Fechar ✕</button></div><p class="dica">Guarda o estado atual do SSD5 (kit e mixer dele) com um nome e depois volta a ele com um toque. Carregar um kit pode levar alguns segundos e o som pode falhar nesse instante.</p><div class="sl2"><input id="knome" placeholder="nome do kit (ex.: rock_seco)" maxlength="30"><button id="ksalva">Guardar o kit atual</button></div><div id="klista"></div></div></div>
-<div id="ppre" hidden><div class="pi"><div class="ph"><b>Adicionar preset do REAPER</b><button id="pfech2">Fechar ✕</button></div><p class="dica">Presets (modelos de faixa) guardados no REAPER. Ao escolher um, ele é adicionado ao final do projeto que está aberto agora no REAPER.</p><div id="plista"></div></div></div>
+<div id="ppre" hidden><div class="pi"><div class="ph"><b>Adicionar preset do REAPER</b><button id="pfech2">Fechar ✕</button></div><div class="sec">Presets do SSD5 (salvos no REAPER com "Save preset")</div>
+<p class="dica" id="sdica">Aplica o preset no SSD5 da faixa SSD5 do projeto aberto. A estrela marca o preset que o botão <b>Abrir SSD5</b> aplica sempre.</p><div id="slista"></div>
+<div class="sec">Modelos de faixa do REAPER</div>
+<p class="dica">Modelos de faixa guardados no REAPER. Ao escolher um, ele é adicionado ao final do projeto que está aberto agora.</p><div id="plista"></div></div></div>
 <div id="fxj" hidden><div class="pi grande"><div class="ph"><b id="fxjnome"></b><button id="fxjadd">Adicionar plugin</button><button id="fxjfecha">Fechar ✕</button></div><p id="fxjmsg" class="dica"></p><div id="fxjlista"></div></div></div>
 <div id="fxadd" hidden><div class="pi"><div class="ph"><b>Adicionar plugin</b><button id="fxaddfecha">Fechar ✕</button></div><input id="fxbusca" placeholder="buscar plugin (ex.: reaeq, compressor, slate)"><div id="fxaddlista"></div></div></div>
-<script src="vendor/supabase.js?v=6"></script><script src="remoto.js?v=6"></script><script src="plugin-icones.js?v=6"></script><script src="fx-telas.js?v=6"></script><script src="app.js?v=6"></script></body></html>
+<script src="vendor/supabase.js?v=7"></script><script src="remoto.js?v=7"></script><script src="plugin-icones.js?v=7"></script><script src="fx-telas.js?v=7"></script><script src="app.js?v=7"></script></body></html>

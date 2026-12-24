@@ -109,7 +109,7 @@ function desenhar(m) {
   atualizarFx(m.cadeia);
   ponteTela(m.foco);
   if (m.aviso && fxjGuid && m.aviso.id !== avisoId && avisoId !== null) $('#fxjmsg').textContent = m.aviso.texto;
-  $('#bssd').hidden = false; $('#bsai').hidden = false; $('#bvel').hidden = !ssdGuid; $('#bpre').hidden = false; atualizarPresets(m.presets || []);
+  $('#bssd').hidden = false; $('#bsai').hidden = false; $('#bvel').hidden = !ssdGuid; $('#bpre').hidden = false; atualizarPresets(m.presets || []); atualizarSsdPresets(m);
   if (m.aviso && m.aviso.id !== avisoId) { if (painel && avisoId !== null) $('#pmsg').textContent = m.aviso.texto; if (avisoId !== null) { const t = $('#toast'); t.textContent = m.aviso.texto; t.hidden = false; clearTimeout(window._tt); window._tt = setTimeout(() => { t.hidden = true; }, 12000); } avisoId = m.aviso.id; }
 }
 // ---------- medidores a 60 quadros por segundo ----------
@@ -284,6 +284,24 @@ $('#ksalva').onclick = () => {
 
 $('#bssd').onclick = () => { if (confirm('Abrir uma aba nova no REAPER com o SSD5 pronto (faixa do SSD5, 16 saídas e pastas)?')) cmd('ssd_abrir', '-', 1); };
 let presetSig = '';
+// presets do plugin SSD5 (os do botão "Save preset" do REAPER)
+let ssdpSig = '';
+function atualizarSsdPresets(m) {
+  const l = m.ssdpresets || [], pad = m.ssdpadrao || '';
+  const sig = JSON.stringify([l, pad, !!ssdGuid]); if (sig === ssdpSig) return; ssdpSig = sig;
+  const L = $('#slista'); L.innerHTML = '';
+  if (!l.length) L.innerHTML = '<p class="dica">Nenhum preset do SSD5 encontrado. Na janela do SSD5 no REAPER, use "Save preset" (botão de presets do plugin) e ele aparece aqui.</p>';
+  l.forEach((n, i) => {
+    const d = document.createElement('div'); d.className = 'kl';
+    d.innerHTML = '<button class="est" title="Preset padrão ao abrir o SSD5">☆</button><span></span><button class="c">Aplicar</button>';
+    d.querySelector('span').textContent = n;
+    const est = d.querySelector('.est'); est.textContent = n === pad ? '★' : '☆'; est.classList.toggle('on', n === pad);
+    est.onclick = () => cmd('ssd_padrao', ssdGuid || '-', n === pad ? -1 : i);
+    const ap = d.querySelector('.c'); ap.disabled = !ssdGuid; ap.title = ssdGuid ? '' : 'Não há faixa com o SSD5 no projeto aberto';
+    ap.onclick = () => { if (confirm('Aplicar o preset "' + n + '" ao SSD5? O som pode falhar por um instante.')) { cmd('ssd_preset', ssdGuid, i); $('#ppre').hidden = true; } };
+    L.appendChild(d);
+  });
+}
 function atualizarPresets(l) {
   const sig = JSON.stringify(l); if (sig === presetSig) return; presetSig = sig;
   const L = $('#plista'); L.innerHTML = '';

@@ -97,3 +97,4 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
 
 .z0{position:absolute;top:33.333%;left:calc(50% - 18px);width:36px;height:2px;background:#8a8a8a;pointer-events:none;opacity:.8}
 .fw.fino .tr{background:#2a4a6a}
+.kl .est{background:none!important;font-size:22px;padding:4px 8px;color:#777}.kl .est.on{color:#fc3}.kl .c:disabled{opacity:.4}
